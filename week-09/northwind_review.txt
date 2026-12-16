@@ -1,0 +1,58 @@
+Northwind Database Review
+Table Review
+1. Categories
+1. What does a record represent? Each record represents a product category, such as Beverages or Condiments.
+2. Primary Key: CategoryID
+3. Foreign Keys: None
+4. What other tables does it connect to? Products. The CategoryID connects categories to the products assigned to each category.
+2. Customers
+1. What does a record represent? Each record represents a customer who purchases products from Northwind.
+2. Primary Key: CustomerID
+3. Foreign Keys: None
+4. What other tables does it connect to? Orders. CustomerID connects customers to the orders they place.
+3. Employees
+1. What does a record represent? Each record represents an employee who works for Northwind.
+2. Primary Key: EmployeeID
+3. Foreign Keys: ReportsTo
+4. What other tables does it connect to? Orders and EmployeeTerritories. ReportsTo also connects employees to other employees who manage them.
+4. EmployeeTerritories
+1. What does a record represent? Each record represents an employee's assignment to a specific sales territory.
+2. Primary Key: EmployeeID and TerritoryID (composite primary key).
+3. Foreign Keys: EmployeeID and TerritoryID.
+4. What other tables does it connect to? Employees and Territories. It connects employees to the territories they are responsible for.
+5. OrderDetails
+1. What does a record represent? Each record represents an individual product included in a customer's order.
+2. Primary Key: OrderID and ProductID (composite primary key).
+3. Foreign Keys: OrderID and ProductID.
+4. What other tables does it connect to? Orders and Products. It connects each order to the products purchased.
+6. Orders
+1. What does a record represent? Each record represents an order placed by a customer.
+2. Primary Key: OrderID
+3. Foreign Keys: CustomerID, EmployeeID, and ShipVia.
+4. What other tables does it connect to? Customers, Employees, Shippers, and OrderDetails. These relationships identify who placed the order, which employee handled it, which shipper delivers it, and what products were included.
+7. Products
+1. What does a record represent? Each record represents a product that Northwind sells.
+2. Primary Key: ProductID
+3. Foreign Keys: CategoryID and SupplierID.
+4. What other tables does it connect to? Categories, Suppliers, and OrderDetails. These connections identify the product's category, supplier, and the orders it appears in.
+8. Region
+1. What does a record represent? Each record represents a sales region used to organize Northwind's territories.
+2. Primary Key: RegionID
+3. Foreign Keys: None
+4. What other tables does it connect to? Territories. RegionID connects each region to its associated territories.
+9. Shippers
+1. What does a record represent? Each record represents a shipping company that delivers Northwind orders.
+2. Primary Key: ShipperID
+3. Foreign Keys: None
+4. What other tables does it connect to? Orders. ShipperID connects shipping companies to the orders they deliver.
+10. Suppliers
+1. What does a record represent? Each record represents a company or business that supplies products to Northwind.
+2. Primary Key: SupplierID
+3. Foreign Keys: None
+4. What other tables does it connect to? Products. SupplierID connects suppliers to the products they provide.
+11. Territories
+1. What does a record represent? Each record represents a specific sales territory within a larger region.
+2. Primary Key: TerritoryID
+3. Foreign Keys: RegionID
+4. What other tables does it connect to? Region and EmployeeTerritories. RegionID connects territories to their larger region, while EmployeeTerritories connects territories to assigned employees.
+ 
